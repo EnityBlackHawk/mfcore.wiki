@@ -31,8 +31,10 @@ IMfMigrationStep validatorStep = mfMigrationStepFactory.createValidatorStep();
 MfMigrator mfMigrator = new MfMigrator(
                             binder, 
                             List.of(
-                                acquireMetadataStep, generateModelStep, 
-                                generateJavaCodeStep, migrateDatabaseStep, 
+                                acquireMetadataStep, 
+                                generateModelStep, 
+                                generateJavaCodeStep, 
+                                migrateDatabaseStep, 
                                 validatorStep
                             )
 );
