@@ -11,7 +11,7 @@ This components are the steps of the migration, each step has:
 - `InputType` which are the parameter passed into the step by the previous step.
 - `OutputType` which are the return of the step, and will passed to the next step.
 
-Some steps needs extra parameters to work. For this cases the [`@Injected` and `@Export` annotations]() must be used.
+Some steps needs extra parameters to work. For this cases the [`@Injected` and `@Export` annotations](#injected-and-export-fields) must be used.
 
 [The list of default steps can be found here]()
 
@@ -30,7 +30,7 @@ IMfMigrationStep migrateDatabaseStep = mfMigrationStepFactory.createMigrateDatab
 
 Class: [IMfStepObserver]()
 
-Each Step can holds any number of [observers]().
+Each Step can holds any number of observers
 
 The observers must implement the following callbacks:
 
@@ -39,12 +39,23 @@ The observers must implement the following callbacks:
 - `OnStepCrash`: Called when the Step couldn't end because an critical error ocurred;
 - `OnStepError`: Called when an error ocurred but was not critical.
 
+> **ⓘ** The management of observers is implemented by [MfMigrationStepEx]()
+
 ## Injected and Export fields
+
+Classes: [[@Injected](), [@Export]()]
 
 In some flows, two Steps needs to communicate between each other, but they are not positioned consecutively in the pipeline, so the conventional `InputType` and `OutputType` parameter passing can't be used. For this cases, two annotations were created:
 
 - `@Injected`: Indicates that the field value must be provided for some other source.
 - `@Export`: Indicates that the value of this field will be used for some other step.
+
+Before the execution of a step, the [Migrator](#migrator) call a [Binder](#binder) to inject all the stored values into the fields annotated with `@Injected`.
+
+After the execution of the step, the [Migrator](#migrator) call the `export` method of the step to store in a [Binder](#binder) all the values of their fields annotated with `@Exported`.
+
+> **&#9432;** The export method is implemented by [MfMigrationStepEx]()
+
 
 ### Usage example:
 
@@ -60,6 +71,7 @@ public class SomeStep {
 ```
 
 The values injected and exported is hold by a [Binder](#binder)
+
 
 ## Binder
 
@@ -79,6 +91,8 @@ binder.bind("some_param_name", "some object");
 
 // ...
 ```
+
+> ⓘ The binder is implemented by [Migrator.Binder]()
 
 ## Migrator
 
