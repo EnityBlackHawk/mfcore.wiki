@@ -4,7 +4,7 @@ This page describes some of the components and their responsibilities.
 
 ## Step
 
-Class: [IMfMigrationStep]()
+Class: [IMfMigrationStep](/Classes.md#imfmigrationstep)
 
 This components are the steps of the migration, each step has:
 
@@ -13,7 +13,7 @@ This components are the steps of the migration, each step has:
 
 Some steps needs extra parameters to work. For this cases the [`@Injected` and `@Export` annotations](#injected-and-export-fields) must be used.
 
-[The list of default steps can be found here]()
+[The list of default steps can be found here](/Steps.md#steps)
 
 ## Factory
 
@@ -54,7 +54,7 @@ Before the execution of a step, the [Migrator](#migrator) call a [Binder](#binde
 
 After the execution of the step, the [Migrator](#migrator) call the `export` method of the step to store in a [Binder](#binder) all the values of their fields annotated with `@Exported`.
 
-> **&#9432;** The export method is implemented by [MfMigrationStepEx]()
+> **&#9432;** The export method is implemented by [MfMigrationStepEx](/Classes.md#mfmigrationstepextinput-toutput)
 
 ### Usage example:
 
