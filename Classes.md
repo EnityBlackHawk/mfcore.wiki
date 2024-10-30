@@ -25,3 +25,20 @@ This class provides some extra functionality for Steps, default implementation f
 | :-----: | --------------------------------------------------------- |
 | TInput  | Type of the input parameter (parameter of execute method) |
 | TOutput | Type of the output parameter (return of execute method)   |
+
+## DefaultInjectParams
+
+Type: **Enum**
+
+Defining the name of some default parameter to be used in the IMfBinder
+
+### Default Inject Params:
+
+| Name                | Type                       | Description                                      |
+| :------------------ | :------------------------- | ------------------------------------------------ |
+| UNSET               | -                          | Uses the name of the field                       |
+| LLM_KEY             | String                     | API Key of the LLM                               |
+| DB_METADATA         | DbMetadata                 | RDB's metadata                                   |
+| PROMPT_DATA_VERSION | Integer                    | PromtData's version used in the current pipeline |
+| MONGO_CREDENTIALS   | MongoConnectionCredentials | MongoDB's credentials                            |
+| MONGO_CONNECTION    | MongoConnection            | MongoDB's connection                             |
