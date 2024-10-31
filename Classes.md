@@ -34,11 +34,12 @@ Defining the name of some default parameter to be used in the IMfBinder
 
 ### Default Inject Params:
 
-| Name                | Type                       | Description                                      |
-| :------------------ | :------------------------- | ------------------------------------------------ |
-| UNSET               | -                          | Uses the name of the field                       |
-| LLM_KEY             | String                     | API Key of the LLM                               |
-| DB_METADATA         | DbMetadata                 | RDB's metadata                                   |
-| PROMPT_DATA_VERSION | Integer                    | PromtData's version used in the current pipeline |
-| MONGO_CREDENTIALS   | MongoConnectionCredentials | MongoDB's credentials                            |
-| MONGO_CONNECTION    | MongoConnection            | MongoDB's connection                             |
+| Name                | Type                       | Description                                       |
+| :------------------ | :------------------------- | ------------------------------------------------- |
+| UNSET               | -                          | Uses the name of the field                        |
+| LLM_KEY             | String                     | API Key of the LLM                                |
+| DB_METADATA         | DbMetadata                 | RDB's metadata                                    |
+| PROMPT_DATA_VERSION | Integer                    | PromptData's version used in the current pipeline |
+| MONGO_CREDENTIALS   | MongoConnectionCredentials | MongoDB's credentials                             |
+| MONGO_CONNECTION    | MongoConnection            | MongoDB's connection                              |
+| MIGRATION_SPEC      | MigrationSpec              | The user-defined configurations of the migration  |
