@@ -200,7 +200,7 @@ This way we can easily access the input and output parameters.
 
 ### 4.2 Creating the Steps:
 
-We can easily create steps using the `MfMigrationStepFactory` class, creating a instance and calling the "create" methods of each step desired:
+We can easily create steps using the `MfMigrationStepFactory` class, creating a instance and calling the "create" methods of each step desired, and pass the observers for this step as parameters
 
 > Each step can holds any number of observers
 
@@ -209,7 +209,7 @@ MfMigrationStepFactory factory = new MfMigrationStepFactory();
 
 IMfMigrationStep acquireMetadata = factory.createAcquireMetadataStep(); // No observer
 IMfMigrationStep generateModel = factory.createGenerateModelStep(genericObserver); // Only one observer
-IMfMigrationStep generateCode = factory.createGenerateJavaCodeStep(generatedJavaCodeObserver, genericObserver); // Two observer
+IMfMigrationStep generateCode = factory.createGenerateJavaCodeStep(generatedJavaCodeObserver, genericObserver); // Two observers
 IMfMigrationStep migrateStep = factory.createMigrateDatabaseStep(genericObserver);
 IMfMigrationStep validateStep = factory.createValidatorStep(genericObserver);
 ```
