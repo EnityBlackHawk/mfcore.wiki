@@ -114,11 +114,13 @@ binder.bind(DefaultInjectParams.LLM_KEY.getValue(), System.getenv("LLM_KEY"));
 
 ### 3.3 Bind the MigrationSpecs:
 
+Now we bind the MigrationSpecs as well:
+
 ```java
 binder.bind(DefaultInjectParams.MIGRATION_SPEC.getValue(), migrationSpec);
 ```
 
-> **ⓘ** To know all the DefaultInjectParams, check [here](Classes.md#defaultinjectparams)
+> **ⓘ** To know all the DefaultInjectParams, check [here](Classes#defaultinjectparams)
 
 ## 4. Create Steps:
 
