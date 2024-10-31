@@ -170,7 +170,8 @@ IMfStepObserver genericObserver = new IMfStepObserver<>() {
 #### 4.1.2 Specific Observer:
 
 Specifying the `TInput` and `TOutput` makes the Observer works only on Steps that has this `TInput` and `TOutput` as well. This kind of observer is used then we need to use the provided input or output types.
-Example: To create an observer that will work only with `GenerateJavaCodeStep`, we need to check in the [Steps table](Steps#steps) for that are the "Input type" and "Output type" and add as a type parameter:
+
+Example: To create an observer that will work only with `GenerateJavaCodeStep`, we need to check in the [Steps table](Steps#steps) for what are the "Input type" and "Output type" and add as a type parameter:
 
 ```java
 IMfStepObserver<Model, GeneratedJavaCode> generatedJavaCodeObserver = new IMfStepObserver<>() {
