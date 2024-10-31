@@ -150,7 +150,7 @@ IMfStepObserver genericObserver = new IMfStepObserver<>() {
     // Called when the Steps ends
     public boolean OnStepEnd(String s, Object o) {
         System.out.print("Step: " + s + "ended with output: " + o);
-        return false;
+        return true; // Make the pipeline stop and exit
     }
     @Override
     // Called when a critical error occurs
