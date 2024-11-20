@@ -22,54 +22,72 @@ cd mfcore
 .\gradlew.bat publishToMavenLocal
 ```
 
-### 1.2 Import the library on the target project:
+### 1.2 Import the library on your project:
 
-#### 1.2.1 Using a Gradle project:
+#### 1.2.1 If your project uses Gradle:
 
 ```kotlin
-implementation("org.utfpr.mf:mfcore:1.1-SNAPSHOT")
+implementation("org.utfpr.mf:mfcore:2.0-SNAPSHOT")
 ```
 
-#### 1.2.1 Using a Maven project:
+#### 1.2.1 If your project uses Maven:
 
 ```xml
 <dependency>
     <groupId>org.utfpr.mf</groupId>
     <artifactId>mfcore</artifactId>
-    <version>1.1-SNAPSHOT</version>
+    <version>2.0-SNAPSHOT</version>
 </dependency>
 ```
 
-### 1.2 Adding the SGDBs driver:
+### 1.2 Adding the SGDBs driver into your project:
 
-The MfCore library uses the JDBC API to communicate with databases, so make sure to add the specific driver for your database
+The MfCore library uses the JDBC API to communicate with databases, so make sure to add the specific driver for your database in your project as well
 
-## 2. Configure connections:
+## 2. Configure connections to your databases:
 
-As the user, you don´t need to connect to the database now, you just need to provide the credentials and the Steps will make when its necessary.
+To connect with the databases, you need to provide the credentials, and the Steps will handle the rest.
 
 ### 2.1 Relational database credentials:
 
-The MfCore library has the `Credentials` class, that holds the Relational Database Credentials.
-The constructor receives a connection string, an user name and a password of the connection:
+So start your configuration declaring the relational database credentials using the following code:
+> For simplicity let's assume you writing all the code inside the `main` function of your project
 
 ```java
 // Create a RdbCredentials
-Credentials cred = new Credentials("jdbc:postgresql://localhost/airport3", "admin", "admin");
+Credentials rdbCredentials = new Credentials(
+    "jdbc:postgresql://localhost/airport3", // JDBC connection string
+    "admin",                                // user
+    "admin"                                 // password
+);
 ```
+The MfCore library has the `Credentials` class, that holds the Relational Database Credentials.
+The constructor receives a connection string, an user name and a password of the connection.
 
 ### 2.2 MongoDB database credentials:
 
-The MongoDB's credentials is defined with the class `MongoConnectionCredentials`, requiring the `host`, `port`, `database name`, `user name` and `password`, in this order to be constructed
+To declare the MongoDB Database's credentials, simple write de following code next to the `Credentials` instantiation:
 
 ```java
 // Create a MongoDB credentials object
-MongoConnectionCredentials mongoCredentials = new MongoConnectionCredentials("localhost", 27017, "test", null, null);
+
+MongoConnectionCredentials mongoCredentials = new MongoConnectionCredentials(
+    "localhost",    // host
+    27017,          // port
+    "test",         // Database name  
+    null,           // user
+    null            // password
+);
 ```
+The MongoDB's credentials is defined with the class `MongoConnectionCredentials`, requiring the `host`, `port`, `database name`, `user name` and `password`, in this order to be constructed.
+
 
 ### 2.3 Configuring the Migration Specifications:
 
-Now it's time to customize the migration using the `MigrationSpec` class:
+Now it's time to customize the migration using the `MigrationSpec` class.
+This class you describe how you want to migrate you database.
+
+Add the following code in for function:
 
 ```java
 MigrationSpec migrationSpec = MigrationSpec.builder()
@@ -89,42 +107,39 @@ MigrationSpec migrationSpec = MigrationSpec.builder()
 
 As explained [here](Components#injected-and-export-fields), some Steps needs an extra way to communicate between them, besides the standard "input/output" method in the pipeline pattern.
 
-For that, we need to create a Binder that will holds all this objects required by multiples objects:
+For that, we need to create a Binder that will holds all this objects required by multiples objects.
+
+So write the this code to instantiate a `IMfBinder`:
 
 ```java
 IMfBinder binder  = new MfMigrator.Binder();
 ```
+Now we'll add all the objects we created in the `binder` using the `bind` method.
 
 ### 3.1 Bind the MongoDB credential:
-
-Now we can add that `MongoConnectionCredentials` which were created early:
-To achieve that, we use the `bind` method, passing the identifier (using the `DefaultInjectParams` enum) and the `MongoConnectionCredentials` object.
-
 ```java
-binder.bind(DefaultInjectParams.MONGO_CREDENTIALS.getValue(), mongoCredentials);
+binder.bind(
+    DefaultInjectParams.MONGO_CREDENTIALS.getValue(), // Identifier of the Class of the object being added
+    mongoCredentials // The object
+);
 ```
+> The `DefaultInjectParams` is a enum of all default classes that are used.
+> To know all the DefaultInjectParams, check [here](Classes#defaultinjectparams)
 
-### 3.2 Bind the LLM's API Key:
+### 3.2 Bind the MigrationSpecs:
 
-In order to use LLM's API, the user needs to provide a API Key, and make available to all the steps using the Binder:
-
-```java
-binder.bind(DefaultInjectParams.LLM_KEY.getValue(), System.getenv("LLM_KEY"));
-```
-
-### 3.3 Bind the MigrationSpecs:
-
-Now we bind the MigrationSpecs as well:
+Now you need to bind the MigrationSpecs as well:
 
 ```java
 binder.bind(DefaultInjectParams.MIGRATION_SPEC.getValue(), migrationSpec);
 ```
 
-> **ⓘ** To know all the DefaultInjectParams, check [here](Classes#defaultinjectparams)
-
 ## 4. Create Steps:
 
-Each Step of the migration pipeline needs to be created separately.
+Each Step of the migration pipeline needs to be created separately using template methods.
+But before that, we may need to create the Observers to watch how each Steps.
+
+Their usage is optional, so feel free to skip for now.
 
 ### 4.1 Observers (Optional):
 
@@ -200,45 +215,47 @@ This way we can easily access the input and output parameters.
 
 ### 4.2 Creating the Steps:
 
-We can easily create steps using the `MfMigrationStepFactory` class, creating a instance and calling the "create" methods of each step desired, and pass the observers for this step as parameters
+We can easily create steps using the `MfMigrationStepFactory` class, creating a instance and calling the factory methods of each step desired, and pass the observers for this step as parameters
 
 > Each step can holds any number of observers
+
+So in your code, add the following code to create the Steps:
 
 ```java
 MfMigrationStepFactory factory = new MfMigrationStepFactory();
 
 IMfMigrationStep acquireMetadata = factory.createAcquireMetadataStep(); // No observer
 IMfMigrationStep generateModel = factory.createGenerateModelStep(genericObserver); // Only one observer
-IMfMigrationStep generateCode = factory.createGenerateJavaCodeStep(generatedJavaCodeObserver, genericObserver); // Two observers
+IMfMigrationStep generateCode = factory.createGenerateJavaCodeStep2(generatedJavaCodeObserver, genericObserver); // Two observers
 IMfMigrationStep migrateStep = factory.createMigrateDatabaseStep(genericObserver);
 IMfMigrationStep validateStep = factory.createValidatorStep(genericObserver);
 ```
 
 ## 5. Create the Migrator:
 
-The migrator is responsible for coordinating the execution of the Steps, preparing steps to be executed and calling the binder.
+The migrator is responsible for coordinating the execution of the Steps, preparing steps to be executed and calling the binder. Their are configured using a descriptor
 
-### 5.1 Specifying the steps manually:
-
-```java
-MfMigrator migrator = new MfMigrator(binder, List.of(acquireMetadata, generateModel, generateCode, validateStep, migrateStep));
-```
-
-When the `MfMigrator` is created this way, the steps will be executed in the order as specified on the `List`
-
-### 5.2 Using the factory:
-
-You can use the factory to specify the steps:
+In your `main` function, write this code:
 
 ```java
-MfMigrator migrator = new MfMigrator(binder, factory);
-```
+MfMigratorDesc dsc = new MfMigratorDesc();              // Describes the behaviors os the MfMigrator and the LLMService as well 
+dsc.binder = binder;                                    // Binder object (created early)
+dsc.steps = factory.getSteps();                         // List of steps to be executed
+dsc.llmServiceDesc.llm_key = System.getenv("LLM_KEY");  // LLM API key
 
-When the `MfMigrator` is created this way, the steps will be executed in the order they **was created on the factory**
+MfMigrator migrator = new MfMigrator(dsc);
+```
+- The steps will be executed in the order they **was created on the factory**
+- Note that `dsc.llmServiceDesc.llm_key` uses the environment variable `LLM_KEY`
+
+> To see all the possible configuration check [here]()
+
 
 ## 6. Start execution:
 
 Now its finally time to execute our pipeline. To start the pipeline we need to provide de input parameter of the first step, and `MfMigrator` takes cake of the rest. The output of the last step is returned as an `Object`, so we need to cast to the type defined in the [steps table](Steps)
+
+Add one of the following code into your `main` function, based on the desired mode (sync / async):
 
 ### 6.1 Execute sync:
 
@@ -247,8 +264,7 @@ VerificationReport report = (VerificationReport) migrator.execute(rdbCredentials
 ```
 
 ### 6.2 Execute async:
-
 ```java
-TemplatedThread thread = migrator.executeAsync(rdbCredentials);
-VerificationReport report = (VerificationReport) thread.await();
+TemplatedThread thread = migrator.executeAsync(rdbCredentials);     // Start the execution
+VerificationReport report = (VerificationReport) thread.await();    // Wait for the end of the execution and fet the result
 ```

@@ -1,6 +1,6 @@
 # MfCore
 
-Java library for automatic data migration between Relational Databases and MongoDB using GPT
+Java library for automatic data migration between Relational Databases and MongoDB using LLMs
 
 ## Architecture:
 
@@ -12,7 +12,7 @@ This library was structured as a pipeline:
 
 The executor of the pipeline, this component coordinates the execution and parameter transferring of the steps, following the life-cycle:
 
-1. Receives the an `input` parameter from the user or the last Step executed
+1. Receives an `input` parameter from the user or the last Step executed
 2. Notify the [Binder](Components#binder) to `inject` values requested by the current Step
 3. Verify compatibility between the `input` parameter and the current Step
 4. Execute the Step, passing the `input` parameter, and receiving the result parameter as `output` parameter
