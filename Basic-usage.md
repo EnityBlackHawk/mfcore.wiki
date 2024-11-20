@@ -248,7 +248,7 @@ MfMigrator migrator = new MfMigrator(dsc);
 - The steps will be executed in the order they **was created on the factory**
 - Note that `dsc.llmServiceDesc.llm_key` uses the environment variable `LLM_KEY`
 
-> To see all the possible configuration check [here]()
+> To see all the possible configuration check [here](Descriptors#mfmigratordesc)
 
 
 ## 6. Start execution:
