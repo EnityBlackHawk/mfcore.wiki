@@ -55,7 +55,7 @@ So start your configuration declaring the relational database credentials using 
 
 ```java
 // Create a RdbCredentials
-Credentials rdbCredentials = new Credentials(
+Credentials source = new Credentials(
     "jdbc:postgresql://localhost/airport3", // JDBC connection string
     "admin",                                // user
     "admin"                                 // password
@@ -71,7 +71,7 @@ To declare the MongoDB Database's credentials, simple write de following code ne
 ```java
 // Create a MongoDB credentials object
 
-MongoConnectionCredentials mongoCredentials = new MongoConnectionCredentials(
+MongoConnectionCredentials target = new MongoConnectionCredentials(
     "localhost",    // host
     27017,          // port
     "test",         // Database name  
